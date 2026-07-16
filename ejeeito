@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EJE - Encuentro de Jóvenes en el Espíritu</title>
+    <!-- Tipografía Moderna (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GLOBALES (Estilo Chaptr Studio) --- */
+        :root {
+            --bg-color: #0d0d11;
+            --card-bg: #16161f;
+            --text-color: #ffffff;
+            --text-muted: #8a8a93;
+            --accent-color: #3b82f6; /* Azul espiritual/moderno */
+            --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            backdrop-filter: blur(12px);
+            background: rgba(13, 13, 17, 0.7);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-color);
+        }
+
+        .btn-cta {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 180px 0 100px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Efecto de luz de fondo sutil tipo estudio */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-weight: 300;
+        }
+
+        /* --- SECCIÓN DE TARJETAS (Pilares / Vivencias) --- */
+        .features {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 40px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- SECCIÓN SOBRE NOSOTROS --- */
+        .about {
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-color), #111118);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Placeholder para simular imagen estilizada */
+        .about-image::before {
+            content: '📸 [Coloca una foto de tu comunidad aquí]';
+            font-weight: 500;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 50px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Simplificación para móvil */
+            .about-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">EJE.</div>
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#pilares">Pilares</a>
+                <a href="#comunidad">Comunidad</a>
+                <a href="#contacto" class="btn-cta">Vivir el Fin de Semana</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Encuentro de Jóvenes<br>en el <span>Espíritu</span></h1>
+            <p>Un espacio diseñado para encontrarte contigo mismo, con los demás y con Dios. Una experiencia que transforma vidas de manera real.</p>
+            <a href="#contacto" class="btn-cta" style="padding: 15px 35px; font-size: 1rem;">¿Quieres vivir la experiencia?</a>
+        </div>
+    </section>
+
+    <!-- PILARES (FEATURES) -->
+    <section class="features" id="pilares">
+        <div class="container">
+            <h2 class="section-title">Nuestras Esencias</h2>
+            <div class="grid">
+                <!-- Tarjeta 1 -->
+                <div class="card">
+                    <span class="card-icon">⚡</span>
+                    <h3>Encuentro</h3>
+                    <p>Desconéctate del ruido diario para conectar con lo que verdaderamente importa en un ambiente de hermandad única.</p>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="card">
+                    <span class="card-icon">🕊️</span>
+                    <h3>Espiritualidad</h3>
+                    <p>Descubre una fe viva, dinámica y joven que se adapta a tus realidades, dudas y alegrías de hoy en día.</p>
+                </div>
+                <!-- Tarjeta 3 -->
+                <div class="card">
+                    <span class="card-icon">🔥</span>
+                    <h3>Misión</h3>
+                    <p>No nos quedamos quietos. Salimos a encender el mundo compartiendo la alegría de ser jóvenes comprometidos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="about" id="comunidad">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Una comunidad<br>que camina unida.</h2>
+                    <p>El movimiento EJE es mucho más que un fin de semana; es una familia extendida donde cada joven cuenta con un espacio seguro para expresarse, crecer y ser feliz.</p>
+                    <p>A través de reuniones, dinámicas y acompañamiento, buscamos formar líderes juveniles con valores sólidos y un corazón dispuesto a servir.</p>
+                </div>
+                <div class="about-image">
+                    <!-- Aquí puedes reemplazar este div por una etiqueta <img src="tu-foto.jpg" alt="EJE"> -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 EJE - Encuentro de Jóvenes en el Espíritu. Inspirado en diseños premium.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
